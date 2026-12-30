@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads (Swiss Glass) — BlackHole</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F2F2EE',
+        'on-canvas': '#111110',
+        'glass': '#FFFFFF',
+        'on-glass': '#111110',
+        'glass-subtle': '#F9F9F6',
+        'ink': '#111110',
+        'ink-muted': '#575752',
+        'hairline': '#E2E2DC',
+        'primary': '#C83700',
+        'on-primary': '#FFFFFF',
+        'signal': '#C83700',
+        'on-signal': '#FFFFFF',
+        'ok': '#15803D',
+        'on-ok': '#FFFFFF',
+        'warn': '#B45309',
+        'on-warn': '#FFFFFF',
+        'err': '#DC2626',
+        'on-err': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '22px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+        'nav-clearance': '108px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.6px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1.1px', fontWeight: '800' }],
+        'headline-lg': ['30px', { lineHeight: '34px', letterSpacing: '-0.9px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .swiss-glass-bg {
+      background-color: #F2F2EE;
+      background-image:
+        radial-gradient(95% 48% at 88% 4%, rgba(200, 55, 0, 0.13) 0%, rgba(220, 67, 11, 0.04) 45%, rgba(242, 242, 238, 0) 100%),
+        radial-gradient(75% 42% at 10% 88%, rgba(200, 55, 0, 0.07) 0%, rgba(242, 242, 238, 0) 100%),
+        radial-gradient(70% 35% at 15% 48%, rgba(17, 17, 16, 0.03) 0%, rgba(242, 242, 238, 0) 100%);
+    }
+    .swiss-glass-important {
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.68) 52%, rgba(200, 55, 0, 0.11) 100%);
+      border-color: rgba(200, 55, 0, 0.20);
+      box-shadow: 0 8px 24px -8px rgba(200, 55, 0, 0.12), 0 1px 2px rgba(17, 17, 16, 0.04);
+    }
+    .swiss-glass-pill-accent {
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(200, 55, 0, 0.09) 100%);
+      border-color: rgba(200, 55, 0, 0.22);
+    }
+    .swiss-signal-fab {
+      background-image: linear-gradient(145deg, #DC430B 0%, #B83100 100%);
+      box-shadow: 0 10px 22px -6px rgba(200, 55, 0, 0.42), 0 2px 6px rgba(17, 17, 16, 0.10);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto swiss-glass-bg flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Glass Top Header -->
+    <header class="sticky top-0 z-20 px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md bg-canvas/60 backdrop-blur-xl">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-signal" aria-hidden="true"></span>
+        <h1 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Downloads</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Search" class="w-10 h-10 rounded-full bg-glass/70 backdrop-blur-xl border border-glass/90 shadow-sm text-ink inline-flex items-center justify-center hover:bg-glass active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[19px]">search</span>
+        </button>
+        <button type="button" aria-label="Sort and filter" class="w-10 h-10 rounded-full bg-glass/70 backdrop-blur-xl border border-glass/90 shadow-sm text-ink inline-flex items-center justify-center hover:bg-glass active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[19px]">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-nav-clearance pt-gutter-sm flex flex-col gap-section">
+
+      <!-- Unboxed Bold Throughput Hero + Glass Action Pill -->
+      <section aria-label="Live throughput" class="flex flex-col gap-gutter-md">
+        <div class="flex items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-ink-muted" data-design-text-token="mono-sm">WI-FI · 2 ACTIVE</span>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span id="hero-speed" class="font-display text-display-lg-mobile text-ink tabular-nums" data-design-text-token="display-lg-mobile">18.9</span>
+              <span class="font-title text-title-md text-ink-muted" data-design-text-token="title-md">MB/s</span>
+            </div>
+          </div>
+          <button id="pause-all-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-glass/75 swiss-glass-pill-accent backdrop-blur-xl border border-glass/90 shadow-sm text-ink hover:bg-glass active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span id="pause-all-icon" class="material-symbols-outlined text-[18px] text-signal" aria-hidden="true">pause</span>
+            <span id="pause-all-label" class="font-label text-label-md" data-design-text-token="label-md">Pause all</span>
+          </button>
+        </div>
+
+        <!-- Minimal Sparkline -->
+        <div class="h-10 w-full" aria-hidden="true">
+          <svg viewBox="0 0 320 40" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="swiss-glass-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C83700" stop-opacity="0.16"></stop>
+                <stop offset="100%" stop-color="#C83700" stop-opacity="0.0"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M0,34 C35,30 60,22 95,25 C130,28 155,14 190,16 C225,18 255,9 285,10 C302,11 312,6 320,5 L320,40 L0,40 Z" fill="url(#swiss-glass-fill)"></path>
+            <path d="M0,34 C35,30 60,22 95,25 C130,28 155,14 190,16 C225,18 255,9 285,10 C302,11 312,6 320,5" fill="none" stroke="#C83700" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="320" cy="5" r="3" fill="#C83700"></circle>
+          </svg>
+        </div>
+
+        <div class="flex items-center justify-between text-ink-muted">
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">MAIN QUEUE</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">84.2 GB FREE</span>
+        </div>
+      </section>
+
+      <!-- Minimal Glass Filter Pills -->
+      <section aria-label="Filter downloads" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+        <button type="button" data-status="all" class="status-pill shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-ink text-glass shadow-sm font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          All (5)
+        </button>
+        <button type="button" data-status="downloading" class="status-pill shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-glass/65 backdrop-blur-xl border border-glass/80 text-ink-muted hover:text-ink font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          Active (2)
+        </button>
+        <button type="button" data-status="completed" class="status-pill shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-glass/65 backdrop-blur-xl border border-glass/80 text-ink-muted hover:text-ink font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          Done (1)
+        </button>
+        <button type="button" data-status="paused" class="status-pill shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-glass/65 backdrop-blur-xl border border-glass/80 text-ink-muted hover:text-ink font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          Paused (1)
+        </button>
+      </section>
+
+      <!-- Active Glass Cards -->
+      <section id="in-progress-section" class="flex flex-col gap-gutter-md">
+        <article data-status="downloading" class="download-item rounded-lg bg-glass/65 swiss-glass-important backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-signal" data-design-text-token="mono-sm">BITTORRENT · 42 SEEDS</span>
+              <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">[SubsPlease] Sousou no Frieren - 28.mkv</h2>
+              <p class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">11.4 MB/s · 01m 12s left</p>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-sm shrink-0">
+              <span class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">68%</span>
+              <button type="button" aria-label="Pause Sousou no Frieren" class="w-9 h-9 rounded-full bg-glass/80 border border-hairline text-ink inline-flex items-center justify-center hover:bg-glass active:scale-95 transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">pause</span>
+              </button>
+            </div>
+          </div>
+          <div class="w-full h-1 bg-hairline rounded-full overflow-hidden">
+            <div class="h-full w-[68%] bg-signal rounded-full"></div>
+          </div>
+        </article>
+
+        <article data-status="downloading" class="download-item rounded-lg bg-glass/65 backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">HTTP · 16 THREADS</span>
+              <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">android-studio-2025.2.1-linux.tar.gz</h2>
+              <p class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">7.5 MB/s · 01m 48s left</p>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-sm shrink-0">
+              <span class="font-headline text-headline-md text-ink tabular-nums" data-design-text-token="headline-md">34%</span>
+              <button type="button" aria-label="Pause android-studio archive" class="w-9 h-9 rounded-full bg-glass/80 border border-hairline text-ink inline-flex items-center justify-center hover:bg-glass active:scale-95 transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">pause</span>
+              </button>
+            </div>
+          </div>
+          <div class="w-full h-1 bg-hairline rounded-full overflow-hidden">
+            <div class="h-full w-[34%] bg-ink rounded-full"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Minimal Recent List -->
+      <section id="history-section" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-mono text-mono-sm uppercase tracking-wider text-ink-muted" data-design-text-token="mono-sm">RECENT</h2>
+        <div class="rounded-lg bg-glass/75 backdrop-blur-lg border border-glass/80 divide-y divide-hairline">
+          <a href="#details" data-status="completed" class="download-item p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+              <span class="w-2 h-2 rounded-full bg-ok shrink-0" aria-hidden="true"></span>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">kotlin-compiler-2.1.0.zip</h3>
+                <p class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">Completed · 84.5 MB</p>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-glass/80 border border-hairline text-ink-muted inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+            </span>
+          </a>
+
+          <div role="button" tabindex="0" data-status="paused" class="download-item p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+              <span class="w-2 h-2 rounded-full bg-warn shrink-0" aria-hidden="true"></span>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">blackhole-v0.8.2-arm64.apk</h3>
+                <p class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">Paused · 42% · 18.2 MB</p>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-glass/80 border border-hairline text-ink inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[19px]">play_arrow</span>
+            </span>
+          </div>
+
+          <div role="button" tabindex="0" data-status="failed" class="download-item p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+              <span class="w-2 h-2 rounded-full bg-err shrink-0" aria-hidden="true"></span>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Compose_Conf_2026_Keynote.mp4</h3>
+                <p class="font-mono text-mono-sm text-err tabular-nums" data-design-text-token="mono-sm">Failed · 403 Expired</p>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-glass/80 border border-hairline text-err inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">refresh</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted Glass Navbar + Glass Add Button -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 inset-x-0 z-30 px-page-margin max-w-[430px] mx-auto flex items-center justify-between gap-gutter-sm pointer-events-none">
+      <div role="tablist" aria-label="Primary navigation" class="pointer-events-auto flex-1 grid grid-cols-4 items-center p-1 rounded-full bg-glass/75 backdrop-blur-2xl border border-glass/90 shadow-lg">
+        <button role="tab" aria-selected="true" tabindex="0" class="py-gutter-xs px-gutter-xs rounded-full bg-ink text-glass inline-flex flex-col items-center justify-center gap-0.5 min-w-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Downloads</span>
+        </button>
+        <button role="tab" aria-selected="false" tabindex="-1" class="py-gutter-xs px-gutter-xs rounded-full text-ink-muted hover:text-ink inline-flex flex-col items-center justify-center gap-0.5 min-w-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">live_tv</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Anime</span>
+        </button>
+        <button role="tab" aria-selected="false" tabindex="-1" class="py-gutter-xs px-gutter-xs rounded-full text-ink-muted hover:text-ink inline-flex flex-col items-center justify-center gap-0.5 min-w-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Rules</span>
+        </button>
+        <button role="tab" aria-selected="false" tabindex="-1" class="py-gutter-xs px-gutter-xs rounded-full text-ink-muted hover:text-ink inline-flex flex-col items-center justify-center gap-0.5 min-w-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </button>
+      </div>
+
+      <button type="button" aria-label="New download" class="pointer-events-auto w-12 h-12 rounded-full bg-signal swiss-signal-fab text-on-signal border border-glass/40 shadow-lg inline-flex items-center justify-center shrink-0 hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]">add</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    const statusPills = document.querySelectorAll('.status-pill');
+    const downloadItems = document.querySelectorAll('.download-item');
+    const inProgressSection = document.getElementById('in-progress-section');
+    const historySection = document.getElementById('history-section');
+
+    statusPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.dataset.status;
+        statusPills.forEach((p) => {
+          const active = p === pill;
+          p.classList.toggle('bg-ink', active);
+          p.classList.toggle('text-glass', active);
+          p.classList.toggle('bg-glass/65', !active);
+          p.classList.toggle('text-ink-muted', !active);
+        });
+
+        let activeVisible = 0;
+        let historyVisible = 0;
+        downloadItems.forEach((item) => {
+          const match = target === 'all' || item.dataset.status === target;
+          if (match) {
+            item.removeAttribute('hidden');
+            if (item.dataset.status === 'downloading') activeVisible++;
+            else historyVisible++;
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+
+        if (activeVisible === 0) inProgressSection.setAttribute('hidden', '');
+        else inProgressSection.removeAttribute('hidden');
+
+        if (historyVisible === 0) historySection.setAttribute('hidden', '');
+        else historySection.removeAttribute('hidden');
+      });
+    });
+
+    const pauseAllBtn = document.getElementById('pause-all-btn');
+    const pauseAllIcon = document.getElementById('pause-all-icon');
+    const pauseAllLabel = document.getElementById('pause-all-label');
+    const heroSpeed = document.getElementById('hero-speed');
+    let paused = false;
+
+    pauseAllBtn?.addEventListener('click', () => {
+      paused = !paused;
+      pauseAllIcon.textContent = paused ? 'play_arrow' : 'pause';
+      pauseAllLabel.textContent = paused ? 'Resume all' : 'Pause all';
+      heroSpeed.textContent = paused ? '0.0' : '18.9';
+    });
+  </script>
+
+
+</body></html>

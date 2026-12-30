@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Hub (Swiss Glass) — BlackHole</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F2F2EE',
+        'on-canvas': '#111110',
+        'glass': '#FFFFFF',
+        'on-glass': '#111110',
+        'glass-subtle': '#F9F9F6',
+        'ink': '#111110',
+        'ink-muted': '#575752',
+        'hairline': '#E2E2DC',
+        'primary': '#C83700',
+        'on-primary': '#FFFFFF',
+        'signal': '#C83700',
+        'on-signal': '#FFFFFF',
+        'ok': '#15803D',
+        'on-ok': '#FFFFFF',
+        'warn': '#B45309',
+        'on-warn': '#FFFFFF',
+        'err': '#DC2626',
+        'on-err': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '22px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+        'nav-clearance': '108px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.6px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1.1px', fontWeight: '800' }],
+        'headline-lg': ['30px', { lineHeight: '34px', letterSpacing: '-0.9px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .swiss-glass-bg {
+      background-color: #F2F2EE;
+      background-image:
+        radial-gradient(95% 48% at 88% 4%, rgba(200, 55, 0, 0.13) 0%, rgba(220, 67, 11, 0.04) 45%, rgba(242, 242, 238, 0) 100%),
+        radial-gradient(75% 42% at 10% 88%, rgba(200, 55, 0, 0.07) 0%, rgba(242, 242, 238, 0) 100%),
+        radial-gradient(70% 35% at 15% 48%, rgba(17, 17, 16, 0.03) 0%, rgba(242, 242, 238, 0) 100%);
+    }
+    .swiss-glass-important {
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.68) 52%, rgba(200, 55, 0, 0.11) 100%);
+      border-color: rgba(200, 55, 0, 0.20);
+      box-shadow: 0 8px 24px -8px rgba(200, 55, 0, 0.12), 0 1px 2px rgba(17, 17, 16, 0.04);
+    }
+    .swiss-poster-accent {
+      background-image: linear-gradient(155deg, rgba(200, 55, 0, 0.16) 0%, rgba(17, 17, 16, 0.06) 100%);
+    }
+    .swiss-signal-fab {
+      background-image: linear-gradient(145deg, #DC430B 0%, #B83100 100%);
+      box-shadow: 0 10px 22px -6px rgba(200, 55, 0, 0.42), 0 2px 6px rgba(17, 17, 16, 0.10);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto swiss-glass-bg flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Glass Top Header (Matches Downloads Shell) -->
+    <header class="sticky top-0 z-20 px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md bg-canvas/60 backdrop-blur-xl">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-signal" aria-hidden="true"></span>
+        <h1 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Anime Hub</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="AniList OAuth token" class="w-10 h-10 rounded-full bg-glass/70 backdrop-blur-xl border border-glass/90 shadow-sm text-signal inline-flex items-center justify-center hover:bg-glass active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[19px]">key</span>
+        </button>
+        <button type="button" aria-label="Search anime" class="w-10 h-10 rounded-full bg-glass/70 backdrop-blur-xl border border-glass/90 shadow-sm text-ink inline-flex items-center justify-center hover:bg-glass active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[19px]">search</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-nav-clearance pt-gutter-sm flex flex-col gap-section">
+
+      <!-- Section Pills -->
+      <section aria-label="Anime Hub sections" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+        <button type="button" data-panel="library" class="hub-tab shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-ink text-glass shadow-sm font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          Library (3)
+        </button>
+        <button type="button" data-panel="anilist" class="hub-tab shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-glass/65 backdrop-blur-xl border border-glass/80 text-ink-muted hover:text-ink font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          AniList
+        </button>
+        <button type="button" data-panel="sources" class="hub-tab shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-glass/65 backdrop-blur-xl border border-glass/80 text-ink-muted hover:text-ink font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+          Sources (2)
+        </button>
+      </section>
+
+      <!-- LIBRARY PANEL -->
+      <div id="panel-library" class="hub-panel flex flex-col gap-section">
+
+        <!-- Auto-Check Card (Important UI with Refined Light-Red Glass) -->
+        <section class="rounded-lg bg-glass/70 swiss-glass-important backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-signal" data-design-text-token="mono-sm">AUTO-CHECK · EVERY 6H</span>
+            <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">New episode watcher</h2>
+            <p class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Last checked 14m ago</p>
+          </div>
+          <button id="check-now-btn" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-glass/85 border border-glass text-ink font-label text-label-md shadow-sm hover:bg-glass active:scale-95 transition-transform duration-state-change" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[17px] text-signal" aria-hidden="true">sync</span>
+            <span>Check</span>
+          </button>
+        </section>
+
+        <!-- Bound Series Cards -->
+        <section aria-label="Bound series" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-mono text-mono-sm uppercase tracking-wider text-ink-muted" data-design-text-token="mono-sm">BOUND SERIES</h2>
+            <span class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">ANILIST SYNCED</span>
+          </div>
+
+          <!-- Series 1 -->
+          <article class="rounded-lg bg-glass/65 backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex gap-gutter-md items-start">
+            <div class="w-14 h-20 rounded-md swiss-poster-accent border border-glass/90 shrink-0 flex flex-col items-center justify-between p-gutter-xs">
+              <span class="font-mono text-mono-sm text-ink self-start" data-design-text-token="mono-sm">S1</span>
+              <span class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">FR</span>
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Frieren: Beyond Journey&#39;s End</h3>
+                <p class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">28 / 28 Downloaded · 24 Watched</p>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs bg-glass/80 border border-hairline rounded-full px-gutter-xs py-gutter-xs">
+                  <button type="button" aria-label="Decrease episode" class="ep-dec w-7 h-7 rounded-full text-ink hover:bg-canvas inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]">remove</span>
+                  </button>
+                  <span class="ep-val font-mono text-mono-sm text-ink px-gutter-xs tabular-nums" data-design-text-token="mono-sm">Ep 24</span>
+                  <button type="button" aria-label="Increase episode" class="ep-inc w-7 h-7 rounded-full text-ink hover:bg-canvas inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                  </button>
+                </div>
+                <button type="button" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-glass/85 border border-glass text-ink font-label text-label-sm shadow-sm hover:bg-glass" data-design-text-token="label-sm">
+                  Releases
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Series 2 -->
+          <article class="rounded-lg bg-glass/65 backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex gap-gutter-md items-start">
+            <div class="w-14 h-20 rounded-md swiss-poster-accent border border-glass/90 shrink-0 flex flex-col items-center justify-between p-gutter-xs">
+              <span class="font-mono text-mono-sm text-ink self-start" data-design-text-token="mono-sm">S2</span>
+              <span class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">SL</span>
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Solo Leveling: Arise from the Shadow</h3>
+                <p class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">12 / 13 Downloaded · 11 Watched</p>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs bg-glass/80 border border-hairline rounded-full px-gutter-xs py-gutter-xs">
+                  <button type="button" aria-label="Decrease episode" class="ep-dec w-7 h-7 rounded-full text-ink hover:bg-canvas inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]">remove</span>
+                  </button>
+                  <span class="ep-val font-mono text-mono-sm text-ink px-gutter-xs tabular-nums" data-design-text-token="mono-sm">Ep 11</span>
+                  <button type="button" aria-label="Increase episode" class="ep-inc w-7 h-7 rounded-full text-ink hover:bg-canvas inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                  </button>
+                </div>
+                <button type="button" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-glass/85 border border-glass text-ink font-label text-label-sm shadow-sm hover:bg-glass" data-design-text-token="label-sm">
+                  Releases
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Series 3 -->
+          <article class="rounded-lg bg-glass/65 backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex gap-gutter-md items-start">
+            <div class="w-14 h-20 rounded-md swiss-poster-accent border border-glass/90 shrink-0 flex flex-col items-center justify-between p-gutter-xs">
+              <span class="font-mono text-mono-sm text-ink-muted self-start" data-design-text-token="mono-sm">S2</span>
+              <span class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">AD</span>
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">The Apothecary Diaries</h3>
+                <p class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">14 / 24 Downloaded · 14 Watched</p>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs bg-glass/80 border border-hairline rounded-full px-gutter-xs py-gutter-xs">
+                  <button type="button" aria-label="Decrease episode" class="ep-dec w-7 h-7 rounded-full text-ink hover:bg-canvas inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]">remove</span>
+                  </button>
+                  <span class="ep-val font-mono text-mono-sm text-ink px-gutter-xs tabular-nums" data-design-text-token="mono-sm">Ep 14</span>
+                  <button type="button" aria-label="Increase episode" class="ep-inc w-7 h-7 rounded-full text-ink hover:bg-canvas inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                  </button>
+                </div>
+                <button type="button" class="shrink-0 px-gutter-md py-gutter-sm rounded-full bg-glass/85 border border-glass text-ink font-label text-label-sm shadow-sm hover:bg-glass" data-design-text-token="label-sm">
+                  Releases
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- ANILIST SEARCH PANEL -->
+      <div id="panel-anilist" class="hub-panel flex flex-col gap-section" hidden>
+        <div class="flex items-center gap-gutter-sm bg-glass/70 backdrop-blur-xl border border-glass/90 shadow-sm rounded-full px-gutter-lg py-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search AniList GraphQL..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-ink placeholder:text-ink-muted focus:ring-0">
+        </div>
+        <article class="rounded-lg bg-glass/70 backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-signal" data-design-text-token="mono-sm">RELEASING · SCORE 8.9</span>
+            <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Sakamoto Days</h3>
+            <p class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">11 Episodes · TMS Entertainment</p>
+          </div>
+          <button type="button" class="shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-ink text-glass font-label text-label-md" data-design-text-token="label-md">Bind</button>
+        </article>
+      </div>
+
+      <!-- SOURCES RSS PANEL -->
+      <div id="panel-sources" class="hub-panel flex flex-col gap-section" hidden>
+        <section class="rounded-lg bg-glass/70 swiss-glass-important backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-signal" data-design-text-token="mono-sm">RSS FEEDS · 2 ACTIVE</span>
+            <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">SubsPlease &amp; Nyaa Trusted</h2>
+          </div>
+          <button type="button" class="shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-ink text-glass font-label text-label-md" data-design-text-token="label-md">Batch All (12)</button>
+        </section>
+
+        <article class="rounded-lg bg-glass/65 backdrop-blur-xl border border-glass/90 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-signal" data-design-text-token="mono-sm">SUBSPLEASE · 1080P · 42 SEEDS</span>
+            <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">[SubsPlease] Sousou no Frieren - 28 (1080p).mkv</h3>
+            <p class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">1.38 GB · HEVC · 4m ago</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-ink text-glass font-label text-label-md" data-design-text-token="label-md">Magnet</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-glass/80 border border-hairline text-ink font-label text-label-md" data-design-text-token="label-md">.torrent</button>
+          </div>
+        </article>
+      </div>
+
+    </main>
+
+    <!-- Floating Frosted Glass Navbar + Glass Add Button (Matches Downloads Shell) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 inset-x-0 z-30 px-page-margin max-w-[430px] mx-auto flex items-center justify-between gap-gutter-sm pointer-events-none">
+      <div role="tablist" aria-label="Primary navigation" class="pointer-events-auto flex-1 grid grid-cols-4 items-center p-1 rounded-full bg-glass/75 backdrop-blur-2xl border border-glass/90 shadow-lg">
+        <button role="tab" aria-selected="false" tabindex="-1" class="py-gutter-xs px-gutter-xs rounded-full text-ink-muted hover:text-ink inline-flex flex-col items-center justify-center gap-0.5 min-w-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Downloads</span>
+        </button>
+        <button role="tab" aria-selected="true" tabindex="0" class="py-gutter-xs px-gutter-xs rounded-full bg-ink text-glass inline-flex flex-col items-center justify-center gap-0.5 min-w-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">live_tv</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Anime</span>
+        </button>
+        <button role="tab" aria-selected="false" tabindex="-1" class="py-gutter-xs px-gutter-xs rounded-full text-ink-muted hover:text-ink inline-flex flex-col items-center justify-center gap-0.5 min-w-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Rules</span>
+        </button>
+        <button role="tab" aria-selected="false" tabindex="-1" class="py-gutter-xs px-gutter-xs rounded-full text-ink-muted hover:text-ink inline-flex flex-col items-center justify-center gap-0.5 min-w-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </button>
+      </div>
+
+      <button type="button" aria-label="Add anime or RSS feed" class="pointer-events-auto w-12 h-12 rounded-full bg-signal swiss-signal-fab text-on-signal border border-glass/40 shadow-lg inline-flex items-center justify-center shrink-0 hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]">add</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    const hubTabs = document.querySelectorAll('.hub-tab');
+    const hubPanels = document.querySelectorAll('.hub-panel');
+
+    hubTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.panel;
+        hubTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('bg-ink', active);
+          t.classList.toggle('text-glass', active);
+          t.classList.toggle('bg-glass/65', !active);
+          t.classList.toggle('text-ink-muted', !active);
+        });
+        hubPanels.forEach((p) => {
+          if (p.id === 'panel-' + target) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+      });
+    });
+
+    document.querySelectorAll('.ep-inc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.parentElement.querySelector('.ep-val');
+        const num = parseInt(val.textContent.replace(/\D/g, ''), 10) || 1;
+        val.textContent = 'Ep ' + (num + 1);
+      });
+    });
+
+    document.querySelectorAll('.ep-dec').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.parentElement.querySelector('.ep-val');
+        const num = parseInt(val.textContent.replace(/\D/g, ''), 10) || 1;
+        val.textContent = 'Ep ' + Math.max(0, num - 1);
+      });
+    });
+  </script>
+
+
+</body></html>
